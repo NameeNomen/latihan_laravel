@@ -11,4 +11,8 @@ Route::get('/hello', function () {
 Route::get('/nama', function () {
     return "nama saya fatimah";
 });
+use App\Http\Controllers\MahasiswaController;
+Route::get('/mahasiswa',[MahasiswaController::class,'index']);
+Route::post('/mahasiswa',[MahasiswaController::class,'store']);
 
+  ?>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
