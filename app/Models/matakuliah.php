@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class matakuliah extends Model
+{
+    protected $table = 'matakuliah';
+    protected $fillable =[
+        'mata_pelajaran',
+        'semester',
+        'nama_dosen',
+        'sks',
+
+    ];
+}
