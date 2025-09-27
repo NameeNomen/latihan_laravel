@@ -16,3 +16,4 @@ class Mahasiswa extends Model
         'nim',
     ];
 }
+

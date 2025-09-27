@@ -14,23 +14,36 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <body class="font-sans antialiased antialiased bg-gray-100">
+        <div class="min-h-screen">
+            {{--======header/navigation bar atas ======--}}
             @include('layouts.navigation')
-
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
-
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
+            {{--navigation.blade.php bawaan breeze/jetstream--}}
+            {{--======body:sidebar + konten ======--}}
+        <div class="flex">
+            <aside class="w-64 bg-white border-r shadow-sm min-h-screen">
+                <nav class="p-4 space-y-1">
+                    <a href="{{ route('dashboard') }}"
+                    class="block px-4 py-2 rounded hover:bg-gray-200{{request()->routeIs('dashboard') ? 'bg-gray-200 font-semibold' : ''}}">
+                    dashboard
+                    </a>
+                    <a href="{{route('mahasiswa.index') }} "class="block px-4 py-2 rounded hover:bg-gray-200{{request()->routeIs('mahasiswa*') ? 'bg-gray-200 font-semibold' : ''}}">
+                        mahasiswa
+                    </a>
+                    <a href="{{route('ruangan.index') }} "class="block px-4 py-2 rounded hover:bg-gray-200{{request()->routeIs('ruangan*') ? 'bg-gray-200 font-semibold' : ''}}">
+                        ruangan
+                    </a>
+                    <a href="{{route('dosen.index') }} "class="block px-4 py-2 rounded hover:bg-gray-200{{request()->routeIs('dosen*') ? 'bg-gray-200 font-semibold' : ''}}">
+                       dosen
+                    </a>
+                </nav>
+            </aside>
+            {{--konten utama dikanan--}}
+            <main class="flex-1 p-6">
+                {{$slot ?? ''}}
+                @yield('content')
             </main>
+        </div>
         </div>
     </body>
 </html>
