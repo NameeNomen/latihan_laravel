@@ -6,7 +6,16 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'Laravel') }}</title>
+        <style>
+            .flex{
+                text-transform:capitalize;
+                font-family:'garamond';
+                letter-spacing:2;
+                font-size:15;
+                text-shadow:1px 1px 10px #ff007f;
 
+            }
+        </style>
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -35,6 +44,9 @@
                     </a>
                     <a href="{{route('dosen.index') }} "class="block px-4 py-2 rounded hover:bg-gray-200{{request()->routeIs('dosen*') ? 'bg-gray-200 font-semibold' : ''}}">
                        dosen
+                    </a>
+                    <a href="{{route('MataKuliah.index') }} "class="block px-4 py-2 rounded hover:bg-gray-200{{request()->routeIs('MataKuliah*') ? 'bg-gray-200 font-semibold' : ''}}">
+                       Mata Kuliah
                     </a>
                 </nav>
             </aside>

@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\dosen;
-//dosen mengarah ke file dosen.php
 use Illuminate\Http\Request;
 
 class DosenController extends Controller
 {
-   public function index(){
+    //
+    public function index(){
         $data =dosen::all();
         return view('dosen.index',compact('data'));
     }
@@ -18,7 +18,7 @@ class DosenController extends Controller
         );
         return redirect()->back();
 
-    }  //
+    }
     //edit
     public function edit($id)
     {
@@ -34,7 +34,7 @@ class DosenController extends Controller
                 'MataKuliah'=> 'required'
             ]);
             $dsn = dosen::findOrFail($id);
-            $dsn->update($request->only('nama','nim','MataKuliah'));
+            $dsn->update($request->only('nama','nid','MataKuliah'));
             return redirect()->route('dosen.index')->with('succes','data berhasil diupdate!');
         }
 
@@ -45,7 +45,6 @@ class DosenController extends Controller
 
              return redirect()->route('dosen.index')->with('succes','data berhasil dihapus!');
          }
-
 
 
 }

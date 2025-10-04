@@ -1,28 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Tambah mahasiswa</h1>
-    <form action="/matakuliah" method="post">
-        @csrf
-        <input type="text" name="mata_pelajaran" id="" placeholder="mata pelajaran"><br>
-        <input type="text" name="semster" id="" placeholder="semster"><br>
-        <input type="text" name="nama_dosen" id="" placeholder="nama_dosen"><br>
-        <input type="text" name="sks" id="" placeholder="sks"><br>
-        <button type="submit">simpan</button>
-    </form>
-    <h2>list mahasiswa</h2>
-    <ul>
-        @foreach($matkul as $mhs)
-        <li>{{$mhs->mata_pelajaran}</li>
-        <li>{{$mhs->nama_dosen}}</li>
-        <li>{{$mhs->semeter}</li>
-        <li>{{$mhs->sks}}</li>
-        @endforeach
-    </ul>
-</body>
-</html>
+<style>
+    .py-12{
+     
+        border-radius:50px;
+        background-image: url('public/gambar/1.jpg');
+    }
+</style>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+            {{ __('Data MataKuliah') }}
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+
+            {{-- Form Tambah MataKuliah --}}
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg mb-6">
+                <div class="p-6 text-gray-900 dark:text-gray-100">
+                    <h3 class="font-semibold text-lg mb-4">Tambah MataKuliah</h3>
+                    <form method="POST" action="{{ route('MataKuliah.store') }}" class="space-y-4">
+                        @csrf
+                        <input type="text" name="NamaMataKuliah" placeholder="NamaMataKuliah"
+                               class="border-gray-300 rounded-md w-full">
+                        <input type="text" name="semester" placeholder="semester"
+                               class="border-gray-300 rounded-md w-full">
+                               <input type="text" name="NamaDosen" placeholder="NamaDosen"
+                               class="border-gray-300 rounded-md w-full">
+                               <input type="text" name="sks" placeholder="sks"
+                               class="border-gray-300 rounded-md w-full">
+                        <button type="submit"
+                                class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            Simpan
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            {{-- List MataKuliah --}}
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900 dark:text-gray-100">
+                    <h3 class="font-semibold text-lg mb-4">List MataKuliah</h3>
+                    <table class="table-auto w-full border">
+                        <thead class="bg-gray-200 text-gray-700">
+                            <tr>
+                                <th class="px-4 py-2 w-16 text-center">No</th>
+                                <th class="px-4 py-2">NamaMataKuliah</th>
+                                <th class="px-4 py-2">semester</th>
+                                <th class="px-4 py-2">NamaDosen</th>
+                                <th class="px-4 py-2">sks</th>
+                                <th class="px-4 py-2 w-40 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($data as $matkul)
+                                <tr>
+                                    <td class="border px-4 py-2 text-center">{{ $loop->iteration }}</td>
+                                    <td class="border px-4 py-2">{{ $matkul->NamaMataKuliah }}</td>
+                                    <td class="border px-4 py-2">{{ $matkul->semester }}</td>
+                                    <td class="border px-4 py-2">{{ $matkul->NamaDosen }}</td>
+                                    <td class="border px-4 py-2">{{ $matkul->sks }}</td>
+                                    <td class="border px-4 py-2 text-center">
+                                        <a href="{{ route('MataKuliah.edit', $matkul->id) }}"
+                                        class="inline-block px-3 py-1 bg-yellow-500 text-white rounded">Edit</a>
+
+                                        <form action="{{ route('MataKuliah.destroy', $matkul->id) }}"
+                                            method="POST" class="inline-block">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                    onclick="return confirm('Hapus data ini?')"
+                                                    class="px-3 py-1 bg-red-600 text-white rounded">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</x-app-layout>

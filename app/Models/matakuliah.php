@@ -8,7 +8,7 @@ class matakuliah extends Model
 {
     protected $table = 'matakuliah';
     protected $fillable =[
-        'mata_pelajaran',
+        'MataKuliah',
         'semester',
         'nama_dosen',
         'sks',

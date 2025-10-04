@@ -1,10 +1,13 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\ruangan;
 use Illuminate\Http\Request;
-class RuanganController extends Controller
+
+class ruanganController extends Controller
 {
+    //
     public function index(){
         $data =ruangan::all();
         return view('ruangan.index',compact('data'));
@@ -15,7 +18,7 @@ class RuanganController extends Controller
         );
         return redirect()->back();
 
-    }  //
+    }
     //edit
     public function edit($id)
     {
@@ -44,5 +47,4 @@ class RuanganController extends Controller
 
 
 }
-
 

@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('matakuliah', function (Blueprint $table) {
             $table->id();
-            $table->string('mata_pelajaran');
+            $table->string('MataKuliah');
             $table->string('semester');
-            $table->string('nama_dosen');
+            $table->string('NamaDosen');
             $table->string('sks');
             $table->timestamps();
         });
