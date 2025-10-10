@@ -6,6 +6,8 @@ use App\Http\Controllers\matakuliah_controller;
 use App\Http\Controllers\RuanganController;
 use App\Http\Controllers\DosenController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\StudentRegisterController;
+use App\Http\Controllers\EkycController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -46,9 +48,17 @@ Route::middleware('auth')->group(function () {
     Route::put('/ruangan/{id}', [RuanganController::class, 'update'])->name('ruangan.update');
     Route::delete('/ruangan/{id}', [RuanganController::class, 'destroy'])->name('ruangan.destroy');
 
-
+    Route::get('step1', [EkycController::class, 'step1'])->name('ekyc.step1');
+    Route::post('step1', [EkycController::class, 'storeStep1'])->name('ekyc.storeStep1');
+    // sementara redirect kosong untuk step2
+    Route::get('step2', function () {
+    return "Step 2: Upload Dokumen (belum dibuat)";
+    })->name('ekyc.step2');  
      
 });
+Route::get('/register-mahasiswa',[StudentRegisterController::class,'showRegistrationForm'])->name('register.mahasiswa');
+    Route::post('/register-mahasiswa',[StudentRegisterController::class, 'register']);
+
 
 require __DIR__.'/auth.php';
 
