@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string("nama");
             $table->string("nim")->unique();
             $table->string("kelas_id");
+            $table->string("user_id");
             $table->timestamps();
         });
     }

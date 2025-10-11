@@ -15,13 +15,19 @@ class Mahasiswa extends Model
         'nama',
         'nim',
         //menambahkan kelas id
-        'kelas_id'
+        'kelas_id',
+        // id user di add
+        'user_id'
     ];
 
     
     public function kelas()
     {
         return $this->belongsTo(Kelas::class);
+    }
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
 

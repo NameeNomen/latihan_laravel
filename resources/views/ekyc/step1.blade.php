@@ -21,8 +21,8 @@
         color:black;
     }
 </style>
-<x-app-layout>
-    <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow mt-8" id="we">
+<x-app-layout class="flex items-center justify-center min-h-screen">
+    <div class="w-full mx-auto bg-white p-8 rounded-lg shadow mt-8" id="we">
         <h2 class="text-xl font-semibold mb-4 text-center">E-KYC Langkah 1: Data Pribadi</h2>
 
         @if (session('success'))

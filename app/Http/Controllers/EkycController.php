@@ -50,4 +50,56 @@ class EkycController extends Controller
 
         return redirect()->route('ekyc.step2')->with('success', 'Data pribadi disimpan, lanjut ke langkah berikutnya.');
     }
+    public function step2(){
+        $data = EkycRegistration::where('user_id', auth()->id())->first();
+        return view('ekyc.step2', compact('data'));
+
+    }
+    public function storeStep2(Request $request){
+        $validated = $request->validate([
+            'file_ktp'=>'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'file_selfie'=>'nullable|image|mimes:jpg,jpeg,png|max:2048',
+
+        ]);
+        $ekyc = EkycRegistration::firstOrCreate([
+            'user_id'=> auth()->id()
+        ]);
+        if ($request->hasFile('file_ktp')) {
+            $validated['file_ktp']= $request->file('file_ktp')->store('ekyc','public');
+        }
+        if ($request->hasFile('file_selfie')) {
+            $validated['file_selfie']= $request->file('file_selfie')->store('ekyc','public');
+        }
+        $ekyc->update($validated);
+        return redirect()->route('ekyc.step3')->with('succes','step 2 tersimpan, selamat');
+        //return back()->with('succes', 'data berhasil di simpan anjay');
+
+    }
+    public function showStep3(){
+        $data= \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
+        return view('ekyc.step3',compact('data'));
+
+    }
+     public function storeStep3(Request $request){
+        $request->validate([
+            'asal_sd'=>'nullable|string|max:225',
+            'asal_smp'=>'nullable|string|max:225',
+            'asal_sma'=>'nullable|string|max:225',
+            'file_kk'=>'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'file_ijazah'=>'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+         $data= \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
+         
+         $data->asal_sd =$request->asal_sd;
+         $data->asal_smp =$request->asal_smp;
+         $data->asal_sma =$request->asal_sma;
+         if ($request->hasFile('file_kk')) {
+            $validated['file_kk']= $request->file('file_kk')->store('ekyc','public');
+        }
+        if ($request->hasFile('file_ijazah')) {
+            $validated['file_ijazah']= $request->file('file_ijazah')->store('ekyc','public');
+        }
+        $data->save();
+        return redirect()->route('ekyc.step3')->with('succes', 'data pendidikan berhasil cieee');
+    }
 }
