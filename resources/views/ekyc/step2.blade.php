@@ -23,14 +23,14 @@
 </style>
 <x-app-layout>
     <div class="w-full mx-auto bg-white p-8 rounded-lg shadow mt-8" id="we">
-        <h2 class="text-xl font-semibold mb-4 text-center">E-KYC Langkah 1: Data Pribadi</h2>
+        <h2 class="text-xl font-semibold mb-4 text-center">E-KYC Langkah 2</h2>
 
         @if (session('success'))
             <div class="bg-green-100 text-green-700 p-3 mb-4 rounded">
                 {{ session('success') }}
             </div>
         @endif
-               <form action="{{ route('ekyc.storeStep1') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+               <form action="{{ route('ekyc.step2.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
 
             <div class="mb-4">

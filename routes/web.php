@@ -59,7 +59,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/ekyc/step2', [EkycController::class,'storeStep2'])->name('ekyc.step2.store'); 
     
     //step3
-    Route::get('/ekyc/step3', [EkycController::class, 'showStep2'])->name('ekyc.step3');
+    Route::get('/ekyc/step3', [EkycController::class, 'showStep3'])->name('ekyc.step3');
     Route::post('/ekyc/step3', [EkycController::class,'storeStep3'])->name('ekyc.step3.store'); 
 });
     Route::get('/register-mahasiswa',[StudentRegisterController::class,'showRegistrationForm'])->name('register.mahasiswa');
