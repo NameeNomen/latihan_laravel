@@ -32,6 +32,7 @@
         <div class="flex">
             <aside class="w-64 bg-white border-r shadow-sm min-h-screen">
                 <nav class="p-4 space-y-1">
+                    @if (Auth::user() && Auth::user()->role === 'admin')
                     <a href="{{ route('dashboard') }}"
                     class="block px-4 py-2 rounded hover:bg-gray-200{{request()->routeIs('dashboard') ? 'bg-gray-200 font-semibold' : ''}}">
                     dashboard
@@ -48,6 +49,7 @@
                     <a href="{{route('MataKuliah.index') }} "class="block px-4 py-2 rounded hover:bg-gray-200{{request()->routeIs('MataKuliah*') ? 'bg-gray-200 font-semibold' : ''}}">
                        Mata Kuliah
                     </a>
+                    @endif
                 </nav>
             </aside>
             {{--konten utama dikanan--}}
