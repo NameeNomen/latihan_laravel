@@ -23,13 +23,26 @@ class AuthenticatedSessionController extends Controller
      * Handle an incoming authentication request.
      */
     public function store(LoginRequest $request): RedirectResponse
-    {
-        $request->authenticate();
+{
+    $request->authenticate();
+    $request->session()->regenerate();
 
-        $request->session()->regenerate();
+    $user = Auth::user();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+    // 💠 Redirect berdasarkan role
+    if ($user->role === 'admin') {
+        return redirect()->route('dashboard');
     }
+    $ekyc = \App\Models\EkycRegistration::where('user_id', auth()->id())->first();
+
+    if ($ekyc && $ekyc->status === 'submitted') {
+        
+        return redirect()->route('ekyc.step5');
+    } else {
+       
+        return redirect()->route('ekyc.step1');
+    }
+}
 
     /**
      * Destroy an authenticated session.

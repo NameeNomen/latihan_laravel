@@ -61,10 +61,15 @@ Route::middleware('auth')->group(function () {
     //step3
     Route::get('/ekyc/step3', [EkycController::class, 'showStep3'])->name('ekyc.step3');
     Route::post('/ekyc/step3', [EkycController::class,'storeStep3'])->name('ekyc.step3.store'); 
+
+    // Step 4 - Alamat Domisili & Referensi Sumber
+    Route::get('/ekyc/step4', [EkycController::class, 'showStep4'])->name('ekyc.step4');
+    Route::post('/ekyc/step4', [EkycController::class, 'storeStep4'])->name('ekyc.step4.store');
 });
     Route::get('/register-mahasiswa',[StudentRegisterController::class,'showRegistrationForm'])->name('register.mahasiswa');
     Route::post('/register-mahasiswa',[StudentRegisterController::class, 'register']);
 
+    Route::get('ekyc/step5',[EkycController::class, 'step5'])->name('ekyc.step5');
 
 require __DIR__.'/auth.php';
 

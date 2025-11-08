@@ -1,5 +1,5 @@
 <style>
-    #we{
+    /* #we{
         padding:20px;
         margin:20px;
         font-size:30px;
@@ -8,9 +8,9 @@
         background-image:linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),url(../gambar/5.jpg);
          background-size: contain; 
          background-position:center;
-         background-repeat:no-repeat;
+         background-repeat:no-repeat; */
         
-    }
+    /* }
     #we input,
     #we textarea,
     #we button{
@@ -19,7 +19,7 @@
         font-size:20px;
         font-weight:normal;
         color:black;
-    }
+    } */
 </style>
 <x-app-layout class="flex items-center justify-center min-h-screen">
     <div class="w-full mx-auto bg-white p-8 rounded-lg shadow mt-8" id="we">
@@ -41,7 +41,7 @@
             </div>
         @endif
 
-        <form action="{{ route('ekyc.storeStep1') }}" method="POST">
+        <form action="{{ route('ekyc.storeStep1') }}" method="POST" enctype="multipart/form-data" >
             @csrf
 
             <div class="mb-4">
@@ -64,15 +64,22 @@
                 <textarea name="alamat" rows="3" class="w-full border-gray-300 rounded-md p-2" required>{{ old('alamat', $ekyc->alamat ?? '') }}</textarea>
             </div>
 
-            <div class="flex justify-end">
+           <div class="flex justify-end">
+            @if ($ekyc && $ekyc->status === 'submitted')
+                <a href="{{ route('ekyc.step2') }}" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                    Lanjut ke Step 2
+                </a>
+            @else
                 <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-                    Lanjut Step 2
+                    Simpan & Lanjut Step 2
                 </button>
-            </div>
+            @endif
+        </div>
+
         </form>
     </div>
 </x-app-layout>
-<script>
+<!-- <script>
     document.addEventListener('DOMContentLoaded', function () {
         const imageList = [
             '{{ asset('gambar/1.jpg') }}',
@@ -103,4 +110,4 @@
         }
         setInterval(changeBackground, 10000); 
     });
-</script>
+</script> -->
